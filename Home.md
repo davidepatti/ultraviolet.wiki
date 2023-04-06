@@ -38,3 +38,16 @@ Notice that no actual time is used, but only block-related such as current block
 Indeed, all the events in the Lightning Network are not related to some real-work time, but to the sequence of block.  
 This include channel opening confirmation, routing HTLC deadline used in routing etc...  
 By the decoupling the "real" (e.g.10 minutes) time from the one used in simulation, a large sequence of events can be simulated using a virtual "blocktime"
+### What Ultraviolet Abstracts
+
+The architecture of the Ultraviolet environment hides all the complex aspects of the Lightning Network and Bitcoin Protocols that, while absolutely necessary and relevant in the real-world implementation, are not strictly required to the experimental goals of UV. For example:
+
+*   Cryptographic primitives: protocol events, such as funding/closing transactions in channel opening/closing are still related to the timechain blocks flow, e.g.  they are associated with some particular transaction in a block, but they are not actually signed, because cryptographic verification is abstracted in the exposed model. The same applies for P2P and Gossip messages, which are generated and broadcasted according to realistic protocol timings, but are not signed with private key
+*   Miners/Mempool policies: All the LN events, e.g. transactions confirmations, gossip, HTLC routing, are related to an underlying thread representing the "new block found" events, but this virtual timechain only contains transactions related to the simulated LN world, while in the reality a lot of other unrelated Bitcoin base layer transactions would be included in blocks.  Thus, while side effects such as temporary mempool congestion could result in a real-world fee competition for blockspace, this would mainly affect the delay between channel opening/closing tx broadcasting and subsequent inclusion in some block, while the focus of UV is about investigating off-chain events related to node routing and topology management.
+*   Addressing: Transport layer encryption is not modeled, thus the identity of a node represented by node pubkey is also used to refer to the node location for communications purposes, with no need to resolve the actual IP/Tor address. 
+*   Timing: the speed of all events is related and expressed in a scaled, simulated time. So while the real-world timechain produces on average a Bitcoin block every 10 minutes, it would be unpractical to maintain such timing in a simulated scenario. Thus, UV users can scale the timing according to their preference, and all the other events should be referred to the same scaling. E.g. if I scale the 10 minutes blocktime to 1 second,  then an LN node that in real-world would flush/broadcast gossip messages every minute should do it every 100ms in the simulation time.
+
+All the above abstractions are not meant to be a definitive design choice, as the modularity of UV allows for extension and implementation of aspects that have been originally intentionally hidden. For example, the Timechain class contains a mempool list, and when a new block is created all the transactions are removed from such list. But just adding an additional "fee" field in the tx would easily allow implementation of a selection policy to model base-layer congestion scenarios. 
+
+
+
