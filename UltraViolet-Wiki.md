@@ -5,10 +5,10 @@ This page collects all the details about UV implementation and is open to everyo
 
 ## Components exposed by UltraViolet
 
-**UVNode:** an object (one per LN node) mapping the main functionalities of a running node, implemented as multiple thread instances (e.g., HTLC forwarding, Gossip messages, channels management)
-**UVTimechain:** a global thread, representing the blockchain time flow
-**UVChannel:** one instance for each channel, representing the main attributes of
-**UVNetworkManager:** a global thread, interacting with other threads via synchronized methods when necessary, to implement the common services (start/stop p2p, timechain, load/restore status etc.)
+* **UVNode:** an object (one per LN node) mapping the main functionalities of a running node, implemented as multiple thread instances (e.g., HTLC forwarding, Gossip messages, channels management)
+* **UVTimechain:** a global thread, representing the blockchain time flow
+* **UVChannel:** one instance for each channel, representing the main attributes of a channel
+* **UVNetworkManager:** a global level coordinator thread to implement administration services (start/stop p2p, timechain, load/restore status etc.)
 
 Each component is represented with a Java class that abstracts some functional aspects of the related concepts usually  
 found in a Lightning Network environment.
@@ -23,8 +23,8 @@ Decoupling the "real" 10 minutes average block time from the one used in simulat
 UVNode models both the internal functionalities but also the operational/management aspects of a LN implementation running a node.
 This includes:
 
-*   **Behavior:** opening/closing the channels, peers selection, fees management and other aspectes can be probabilistically characterized when initializing the UVNode instance.
-*   Identity: abstracted to coincide with pubkey,.e.g., no need of having IP/tor addresses, since all network  
+*   **Behavior:** characterization of policy in opening/closing channels, peers selection, fees management, and all the other aspects that can be subjected to investigation
+*   **Identity:** abstracted to coincide with pubkey,.e.g., no need of having IP/tor addresses, since all network  
     communication is done by method calls between synchronized threads that implement the exchange of BOLT protocol messages. Notice that pubkey should be derived from a root private key, not required, since trust is not an issue in UV,i.e., Nothing is “signed”.
 *   Inside each UVNode other nodes as seen throught the "lens" of LNode or P2PNode interfaces, in order to exposes only the services that would have been available in a real scenario. For example, a node can see the remote balance of one of its channel's peer, but not the balance of this same peer in other channels.
 
@@ -33,17 +33,15 @@ This includes:
 *   Single object instance, one per existing channel, accessed from both initiator and peer UVNode threads using synchronized method calls.
 *   The initiator UVNode creates an instance of a new UVChannel object and call a method of a peer. If criteria and requirement are matched (e.g. sufficient liquidity) the channel reference is stored at each UVNode.
 
-## Topology
+### Chanel Graph
 
-*   The topology is describes by the Topology Graph, with is different for each node and represents its own "view" of the network, according to the channel updates and announcements received from the P2P network.
+*   The main attribute of this component is the topology graph, representing the node "view" of the network, build and constantly updated according to the channel and node and announcements received from the P2P network. It can be automatically generated in a network bootstrap phase, in which each node builds its own graph or it can be imported from a  pre-existing topology exported from a real running lightning node. This component includes all the logic required for pathfinding/routing.
 
 # UVNetworkManager
 
-Represents a vision of the network, abstracting all the info and services that are achieved by broadcasting requests or collecting info via APIs, explorer sites like Amboss, 1ML etc. Example: I’m UVNode X find me a peer with these features
+Represents a global vision of the network, abstracting all the info and services that are usually achieved by broadcasting requests or collecting info via APIs, explorer sites like Amboss, 1ML etc. Example: I’m UVNode X find me a peer with these features
 
-An simple UVDashboard to interact with UVNetworkManager is provided, but different client implementations are possible (e.g. GUI)
-
-
+An simple client to interact with UVNetworkManager is provided, but different client implementations are possible (e.g. GUI)
 
 ## What Ultraviolet Abstracts
 
