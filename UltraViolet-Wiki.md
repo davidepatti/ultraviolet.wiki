@@ -1,4 +1,5 @@
 Welcome to the ultraviolet wiki!
+_(Currently work in progress, be patient ;)_
 
 This page collects all the internal details about UV implementation and is open to everyone wanting to explore and contribute to the simulator.
 
@@ -59,8 +60,8 @@ An simple client to interact with UVNetworkManager is provided, but different cl
 
 ## What Ultraviolet Abstracts
 
-To get the most benefits from using Ultraviolet and properly evaluate whether it matches your own requirements is suggested to have a basic/medium understanding of some aspects of the LN protocol stack, so to properly evaluate 
-The architecture of the Ultraviolet environment hides all the complex aspects of the Lightning Network and Bitcoin Protocols that, while absolutely necessary and relevant in the real-world implementation, are not strictly required to the experimental goals of UV.
+To get the most benefits from using Ultraviolet and properly evaluate whether it matches your own requirements is suggested to have a basic/medium understanding of some aspects of the LN protocol stack. 
+Indeed, the UV environment hides all the complex aspects of the Lightning Network and Bitcoin Protocols that, while absolutely necessary and relevant in the real-world implementation, are not strictly required to the experimental goals of UV.
 
  For example:
 
