@@ -1,6 +1,6 @@
 Welcome to the ultraviolet wiki!
 
-_(Currently work in progress, fancy pics and detatails coming, be patient! ;)_
+_(Currently work in progress, fancy pics and details coming, be patient! ;)_
 
 This page collects all the internal details about UV implementation and is open to everyone wanting to explore and contribute to the simulator.
 
