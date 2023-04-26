@@ -59,7 +59,10 @@ An simple client to interact with UVNetworkManager is provided, but different cl
 
 ## What Ultraviolet Abstracts
 
-The architecture of the Ultraviolet environment hides all the complex aspects of the Lightning Network and Bitcoin Protocols that, while absolutely necessary and relevant in the real-world implementation, are not strictly required to the experimental goals of UV. For example:
+To get the most benefits from using Ultraviolet and properly evaluate whether it matches your own requirements is suggested to have a basic/medium understanding of some aspects of the LN protocol stack, so to properly evaluate 
+The architecture of the Ultraviolet environment hides all the complex aspects of the Lightning Network and Bitcoin Protocols that, while absolutely necessary and relevant in the real-world implementation, are not strictly required to the experimental goals of UV.
+
+ For example:
 
 *   **Cryptographic primitives:** protocol events, such as funding/closing transactions in channel opening/closing are still related to the timechain blocks flow, e.g.  they are associated with some particular transaction in a block, but they are not actually signed, because cryptographic verification is abstracted in the exposed model. The same applies for P2P and Gossip messages, which are generated and broadcasted according to realistic protocol timings, but are not signed with private key
 *   **Miners/Mempool policies:** All the LN events, e.g. transactions confirmations, gossip, HTLC routing, are related to an underlying thread representing the "new block found" events, but this virtual timechain only contains transactions related to the simulated LN world, while in the reality a lot of other unrelated Bitcoin base layer transactions would be included in blocks.  Thus, while side effects such as temporary mempool congestion could result in a real-world fee competition for blockspace, this would mainly affect the delay between channel opening/closing tx broadcasting and subsequent inclusion in some block, while the focus of UV is about investigating off-chain events related to node routing and topology management.
